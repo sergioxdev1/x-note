@@ -1,9 +1,0 @@
-node_modules/
-dist/
-dev-dist/
-playwright-report/
-test-results/
-*.local
-.env*
-.DS_Store
-*.tsbuildinfo
