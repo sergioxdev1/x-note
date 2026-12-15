@@ -1,12 +1,123 @@
 # X Notes
 
+[Version en Espanol](#version-en-espanol)
+
+An installable personal word processor that works offline. X Notes features a Spanish-language interface with a ribbon inspired by Word and LibreOffice workflows, built with React, TypeScript, and Tiptap/ProseMirror.
+
+## Getting started
+
+Recommended: an up-to-date Node.js 22 LTS release (22.14 or later) and npm.
+
+```sh
+git clone https://github.com/sergioxdev1/xnotes.git
+cd xnotes
+npm ci
+npm run dev
+```
+
+To test the PWA and offline functionality, use the production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+Open the localhost address printed by Vite. The development version does not register the service worker.
+
+## Features
+
+- Named documents, search, favorites, and a recoverable trash bin.
+- Automatic saving to IndexedDB, with indicators for pending changes and saving errors. The app warns before closing when writes are pending or have failed.
+- Cross-tab editing protection when the browser supports Web Locks, helping prevent accidental overwrites.
+- Bold, italic, underline, strikethrough, subscript, superscript, system fonts, font size, text color, and highlighting.
+- Headings and subheadings, alignment, line spacing, lists, tasks, block quotes, and code.
+- Tables with rows, columns, and merged/split cells. Embedded local images and links.
+- Literal find and replace, a heading outline, zoom, and focus mode.
+- A4 or Letter paper, configurable orientation and margins, and printing or PDF through the browser's print dialog.
+- Up to 30 manually saved versions per document. Restoring a version also preserves the previous one.
+- Import DOCX, HTML, TXT, Markdown as plain text, and `.xnotes` backups.
+- Export DOCX, HTML, TXT, and `.xnotes`. DOCX exports preserve supported elements: headings, basic text formatting, tables, PNG/JPG/GIF images, lists, and page settings.
+- Back up the entire library, including the trash bin, to `.xnotes` files. Imports create documents with new IDs and do not overwrite existing documents. Manually saved versions are not included in these backups.
+
+## Installation and offline use
+
+1. Publish `dist/` to a static host with **HTTPS**, or open the production preview on **localhost**. Double-clicking `index.html` does not run the app as a PWA.
+2. Open the app once while connected and wait for “Disponible offline” (available offline). The service worker precaches the complete app, including DOCX modules, images, and icons.
+3. In Chrome or Edge, use “Instalar app” or the browser's installation option. On iOS/iPadOS, open Safari → Share → Add to Home Screen. In Safari for Mac, use Add to Dock when available. Installation support depends on the browser and its version.
+4. Open, edit, import, and export documents without an internet connection. No account, remote API, web fonts, CDN, or data server is required.
+
+Available updates appear in a notification and are applied when you select “Guardar y actualizar” (save and update). The app does not force a reload while you are editing.
+
+**Documents belong to this browser, profile, device, and web origin.** There is no cross-device synchronization. Changing the installation domain or port changes the storage space. Export your documents before changing web origins. Clearing site data or using a private profile may delete them. Download `.xnotes` backups regularly and use Import to move them to another device. You can request persistent storage from Help; the browser decides whether to grant it.
+
+## Compatibility and scope
+
+This is an initial working version, independently implemented using open-source libraries. It contains no code or assets extracted from Microsoft Word.
+
+The editing canvas is continuous; the browser calculates the final pages when printing. Automatic WYSIWYG pagination, editable headers/footers, footnotes, comments, tracked changes, collaboration, equations, macros, and full Word/LibreOffice fidelity are not implemented yet.
+
+Mammoth imports the semantic content of DOCX files. It does not reproduce their full layout or guarantee preservation of fonts, colors, breaks, or headers/footers. Review imported and exported documents. Task lists export as bullet lists, block quotes as paragraphs, and code blocks as text. DOCX image exports use their saved dimensions and do not preserve every visual effect. DOC and ODT files cannot be opened directly: convert them to DOCX with Word or LibreOffice first. Markdown opens as plain text.
+
+Search is literal and case-insensitive within each ProseMirror text run. A word split across formatting marks may not match as a single search term. Use a shorter text segment in that case.
+
+The maximum imported file size is 25 MB. Local images can be up to 5 MB and are normalized to PNG with a maximum side length of 1600 px for offline storage. A complete backup may exceed the import limit if it contains many images; export individual documents as well.
+
+Imported HTML is sanitized with DOMPurify and an allowlist of styles. Remote images are removed to avoid network dependencies. Links support HTTP, HTTPS, mailto, and tel. Opening external links requires a connection.
+
+## Deployment
+
+```sh
+npm ci
+npm run build
+```
+
+Publish the `dist/` directory to your static host. The relative base (`./`) supports serving the app from a domain root or subpath, such as GitHub Pages. Make sure the host serves the service worker and manifest files without replacing them with HTML. Avoid caching `sw.js` indefinitely on the server.
+
+The repository is [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). The application name is **X Notes**.
+
+The previous code editor is preserved in the [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/xnotes/tree/backup/codeynotes-before-x-notes) branch and Git history. The new app removes Monaco, Supabase, tracked `.env` files, and the previous migrations. This does not delete Supabase resources or modify existing credentials or external deployments.
+
+## Verification
+
+```sh
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+On a PC with Chrome installed, the tests use Chrome. CI uses Chromium. The GitHub workflow checks linting, storage and import behavior, the build, and browser flows. Browser tests cover offline reloads, DOCX export without a network connection, tables and images, DOCX import, backups, versions, the trash bin, cross-tab editing protection, and mobile layouts.
+
+## Project structure
+
+```text
+src/components/    Interface and editing
+src/hooks/         Persistence and PWA lifecycle
+src/lib/           Models, IndexedDB, import/export, and sanitization
+public/            Local installation icons
+tests/             Browser tests against the production build
+```
+
+DOCX modules load on demand in the interface and are precached for offline use. The app does not use telemetry. Included libraries retain their own licenses, including React and Tiptap (MIT) and Mammoth (BSD-2-Clause).
+
+---
+
+<a id="version-en-espanol"></a>
+
+## Versión en español
+
+[English version](#x-notes)
+
 Un procesador de textos personal, instalable y disponible sin conexión. Interfaz en español con cinta de herramientas inspirada en los flujos de Word y LibreOffice, construida con React, TypeScript y Tiptap/ProseMirror.
 
-## Empezar
+### Empezar
 
 Recomendado: Node.js 22 LTS actualizado (22.14 o superior) y npm.
 
 ```sh
+git clone https://github.com/sergioxdev1/xnotes.git
+cd xnotes
 npm ci
 npm run dev
 ```
@@ -20,7 +131,7 @@ npm run preview
 
 Abre la dirección de localhost que imprime Vite. La versión de desarrollo no registra el service worker.
 
-## Funciones
+### Funciones
 
 - Documentos con nombre, búsqueda, favoritos y papelera recuperable.
 - Guardado automático en IndexedDB, con indicador de cambios pendientes y errores. La aplicación avisa al intentar cerrar si hay escrituras pendientes o fallidas.
@@ -35,7 +146,7 @@ Abre la dirección de localhost que imprime Vite. La versión de desarrollo no r
 - Exportación DOCX, HTML, TXT y `.xnotes`. Los DOCX conservan los elementos compatibles: encabezados, formato de texto básico, tablas, imágenes PNG/JPG/GIF, listas y configuración de página.
 - Copias `.xnotes` de toda la biblioteca, incluida la papelera. Al importar se crean documentos con IDs nuevos; no se sobrescriben los existentes. Las versiones manuales no forman parte de estas copias.
 
-## Instalación y uso offline
+### Instalación y uso offline
 
 1. Publica `dist/` en un alojamiento estático con **HTTPS**, o abre la vista de producción en **localhost**. No funciona como PWA haciendo doble clic en `index.html`.
 2. Abre la app una vez con conexión y espera “Disponible offline”. El service worker precarga la aplicación completa, incluidos los módulos de DOCX, imágenes e iconos.
@@ -46,7 +157,7 @@ Las actualizaciones disponibles se muestran con un aviso y se aplican al pulsar 
 
 **Los documentos pertenecen a este navegador, perfil, dispositivo y origen web.** No hay sincronización entre equipos. Cambiar el dominio o puerto de instalación cambia el espacio de almacenamiento. Si cambias de origen web, expórtalos primero. Borrar los datos del sitio o usar un perfil privado puede eliminarlos. Descarga copias `.xnotes` periódicas y llévalas al otro equipo mediante Importar. Puedes solicitar almacenamiento persistente desde Ayuda; el navegador decide si lo concede.
 
-## Compatibilidad y alcance
+### Compatibilidad y alcance
 
 Esta es una primera versión funcional, con una implementación propia sobre bibliotecas abiertas. No contiene código ni recursos extraídos de Microsoft Word.
 
@@ -60,7 +171,7 @@ El tamaño máximo de un archivo importado es 25 MB; las imágenes locales admit
 
 El HTML importado se limpia con DOMPurify y una lista de estilos permitidos; las imágenes remotas se eliminan para evitar dependencias de red. Los enlaces aceptan HTTP, HTTPS, mailto y tel. Abrir enlaces externos requiere conexión.
 
-## Publicación
+### Publicación
 
 ```sh
 npm ci
@@ -69,11 +180,11 @@ npm run build
 
 Publica el directorio `dist/` en tu alojamiento estático. La base relativa (`./`) permite servirlo desde la raíz o desde una subruta, por ejemplo GitHub Pages. Asegura que el host entregue los archivos del service worker y del manifiesto y no los sustituya por HTML. Evita cachear `sw.js` indefinidamente en el servidor.
 
-La aplicación se llama **X Notes** independientemente del nombre del repositorio. Si decides renombrar `codeynotes` en GitHub, puedes usar `x-notes` como nombre de repositorio y actualizar `origin`. No hace falta cambiar el código.
+El repositorio es [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). La aplicación se llama **X Notes**.
 
-El estado anterior a esta sustitución se conserva en la rama `backup/codeynotes-before-x-notes` y en el historial Git. La nueva aplicación elimina Monaco, Supabase, los archivos `.env` versionados y las migraciones anteriores. Esto no borra recursos de Supabase ni modifica credenciales o despliegues externos existentes.
+El editor de código anterior se conserva en la rama [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/xnotes/tree/backup/codeynotes-before-x-notes) y en el historial Git. La nueva aplicación elimina Monaco, Supabase, los archivos `.env` versionados y las migraciones anteriores. Esto no borra recursos de Supabase ni modifica credenciales o despliegues externos existentes.
 
-## Verificación
+### Verificación
 
 ```sh
 npm run lint
@@ -85,7 +196,7 @@ npm run test:e2e
 
 En un PC con Chrome instalado, las pruebas usan Chrome. En CI se usa Chromium. El workflow de GitHub verifica lint, almacenamiento e importación, compilación y flujos de navegador. Las pruebas de navegador cubren recarga offline, exportación DOCX sin red, tablas e imágenes, importación DOCX, copias, versiones, papelera, bloqueo entre pestañas y móvil.
 
-## Estructura
+### Estructura
 
 ```text
 src/components/    Interfaz y edición
