@@ -4,6 +4,8 @@
 
 An installable personal word processor that works offline. X Notes features a Spanish-language interface with a ribbon inspired by Word and LibreOffice workflows, built with React, TypeScript, and Tiptap/ProseMirror.
 
+Try the app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
+
 ## Getting started
 
 Recommended: an up-to-date Node.js 22 LTS release (22.14 or later) and npm.
@@ -73,6 +75,8 @@ npm run build
 
 Publish the `dist/` directory to your static host. The relative base (`./`) supports serving the app from a domain root or subpath, such as GitHub Pages. Make sure the host serves the service worker and manifest files without replacing them with HTML. Avoid caching `sw.js` indefinitely on the server.
 
+For DreamHost, upload the **contents** of `dist/`, including the hidden `.htaccess` file, to the subdomain's web directory. The included Apache configuration sets the manifest content type and revalidates the entry point, service worker, and manifest while allowing long-term caching of assets with content hashes. No Node.js server is required on the host.
+
 The repository is [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). The application name is **X Notes**.
 
 The previous code editor is preserved in the [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/xnotes/tree/backup/codeynotes-before-x-notes) branch and Git history. The new app removes Monaco, Supabase, tracked `.env` files, and the previous migrations. This does not delete Supabase resources or modify existing credentials or external deployments.
@@ -110,6 +114,8 @@ DOCX modules load on demand in the interface and are precached for offline use. 
 [English version](#x-notes)
 
 Un procesador de textos personal, instalable y disponible sin conexión. Interfaz en español con cinta de herramientas inspirada en los flujos de Word y LibreOffice, construida con React, TypeScript y Tiptap/ProseMirror.
+
+Prueba la app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
 
 ### Empezar
 
@@ -179,6 +185,8 @@ npm run build
 ```
 
 Publica el directorio `dist/` en tu alojamiento estático. La base relativa (`./`) permite servirlo desde la raíz o desde una subruta, por ejemplo GitHub Pages. Asegura que el host entregue los archivos del service worker y del manifiesto y no los sustituya por HTML. Evita cachear `sw.js` indefinidamente en el servidor.
+
+En DreamHost, sube el **contenido** de `dist/`, incluido el archivo oculto `.htaccess`, al directorio web del subdominio. La configuración de Apache incluida define el tipo de contenido del manifiesto y revalida la página de entrada, el service worker y el manifiesto, mientras permite conservar en caché los archivos con nombres basados en su contenido. El alojamiento no necesita ejecutar un servidor Node.js.
 
 El repositorio es [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). La aplicación se llama **X Notes**.
 
