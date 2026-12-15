@@ -1,92 +1,98 @@
-# codeynotes
+# X Notes
 
-# ⚡ SergioXDev - Code & Notes
-  
-**SergioXDev - Code & Notes** is an online code editor designed to provide a smooth, modern, and fully functional experience for developers. This project leverages cutting-edge technologies such as **TypeScript**, **Vite**, **TailwindCSS**, and **Supabase** to create a powerful and versatile tool.
+Un procesador de textos personal, instalable y disponible sin conexión. Interfaz en español con cinta de herramientas inspirada en los flujos de Word y LibreOffice, construida con React, TypeScript y Tiptap/ProseMirror.
 
----
+## Empezar
 
-## ✨ Key Features
+Recomendado: Node.js 22 LTS actualizado (22.14 o superior) y npm.
 
-- **💡 Developed with TypeScript:** Enjoy the advantages of strong typing for a more robust development experience.
-- **⚡ Powered by Vite:** A blazing-fast and efficient development environment.
-- **🎨 Styled with TailwindCSS:** A CSS framework for crafting elegant and responsive interfaces.
-- **📦 Integrated with Supabase:** Seamlessly implement database and authentication functionalities.
-- **🖥️ Live Editing:** Utilize **@monaco-editor/react** for an interactive and customizable code editor.
-- **📐 Flexible Layout:** Split editor panels efficiently using **react-split**.
-
----
-
-## 🛠️ Libraries Used
-
-### **Main Dependencies**
-- **[@monaco-editor/react](https://github.com/suren-atoyan/monaco-react):** Provides an interactive and customizable text editor.
-- **[@supabase/supabase-js](https://github.com/supabase/supabase-js):** Connects the frontend to a cloud database and authentication system.
-- **[lucide-react](https://github.com/lucide-icons/lucide):** Reactive SVG icons to enrich the interface.
-- **[react](https://reactjs.org/) and [react-dom](https://reactjs.org/):** The foundation for building the user interface.
-- **[react-split](https://github.com/nathancahill/split):** Easy management of split panels.
-
-### **Development Dependencies**
-- **[@vitejs/plugin-react](https://vitejs.dev/):** Full React support in Vite.
-- **[eslint](https://eslint.org/) and plugins:** A linter to maintain clean and readable code.
-- **[tailwindcss](https://tailwindcss.com/):** A highly customizable CSS framework.
-- **[typescript-eslint](https://typescript-eslint.io/):** Tools for ensuring impeccable TypeScript code quality.
-
----
-
-## 🚀 Available Scripts
-
-- `npm run dev`: Starts the local development server.
-- `npm run build`: Builds the application for production.
-- `npm run lint`: Runs the linter to check the code.
-- `npm run preview`: Previews the production build.
-
----
-
-## 📂 Project Structure
-
-```plaintext
-src/
-├── components/      # Reusable components
-├── pages/           # Main views
-├── styles/          # Tailwind style files
-├── utils/           # Helper functions
-└── App.tsx          # Root component
+```sh
+npm ci
+npm run dev
 ```
 
-## 🖥️ Getting Started
+Para probar la PWA y el funcionamiento offline, usa la compilación de producción:
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/sergioxdev-code-notes.git
-   ```
+```sh
+npm run build
+npm run preview
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Abre la dirección de localhost que imprime Vite. La versión de desarrollo no registra el service worker.
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Funciones
 
-## 🌐 Supabase Integration
-This project uses Supabase for handling data and authentication. Be sure to configure your credentials in a .env file as outlined in the official documentation.
+- Documentos con nombre, búsqueda, favoritos y papelera recuperable.
+- Guardado automático en IndexedDB, con indicador de cambios pendientes y errores. La aplicación avisa al intentar cerrar si hay escrituras pendientes o fallidas.
+- Bloqueo de escritura entre pestañas cuando el navegador soporta Web Locks, para evitar sobrescrituras accidentales.
+- Negrita, cursiva, subrayado, tachado, subíndice, superíndice, fuentes del sistema, tamaño, color y resaltado.
+- Títulos y subtítulos, alineación, interlineado, listas, tareas, citas y código.
+- Tablas con filas, columnas y unión/división de celdas. Imágenes locales incorporadas en el documento y enlaces.
+- Búsqueda y reemplazo literal, esquema de títulos, zoom y modo de concentración.
+- Papel A4 o Carta, orientación y márgenes configurables; impresión o PDF mediante el diálogo del navegador.
+- Hasta 30 versiones manuales por documento. Al restaurar una versión también se conserva la anterior.
+- Importación DOCX, HTML, TXT, Markdown como texto y copias `.xnotes`.
+- Exportación DOCX, HTML, TXT y `.xnotes`. Los DOCX conservan los elementos compatibles: encabezados, formato de texto básico, tablas, imágenes PNG/JPG/GIF, listas y configuración de página.
+- Copias `.xnotes` de toda la biblioteca, incluida la papelera. Al importar se crean documentos con IDs nuevos; no se sobrescriben los existentes. Las versiones manuales no forman parte de estas copias.
 
----
+## Instalación y uso offline
 
-## 🌟 Contributions
-Contributions are welcome! If you have suggestions or encounter any issues, please open an issue or create a pull request. 🙌
+1. Publica `dist/` en un alojamiento estático con **HTTPS**, o abre la vista de producción en **localhost**. No funciona como PWA haciendo doble clic en `index.html`.
+2. Abre la app una vez con conexión y espera “Disponible offline”. El service worker precarga la aplicación completa, incluidos los módulos de DOCX, imágenes e iconos.
+3. En Chrome o Edge usa “Instalar app” o la opción de instalación del navegador. En iOS/iPadOS abre Safari → Compartir → Añadir a pantalla de inicio. En Safari para Mac usa Añadir al Dock cuando esté disponible. La disponibilidad depende del navegador y su versión.
+4. Puedes abrir, editar, importar y exportar documentos sin internet. No hay cuentas, API remota, fuentes web, CDN ni servidor de datos obligatorio.
 
----
+Las actualizaciones disponibles se muestran con un aviso y se aplican al pulsar “Guardar y actualizar”; no se fuerza una recarga durante la edición.
 
-## 📝 License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+**Los documentos pertenecen a este navegador, perfil, dispositivo y origen web.** No hay sincronización entre equipos. Cambiar el dominio o puerto de instalación cambia el espacio de almacenamiento. Si cambias de origen web, expórtalos primero. Borrar los datos del sitio o usar un perfil privado puede eliminarlos. Descarga copias `.xnotes` periódicas y llévalas al otro equipo mediante Importar. Puedes solicitar almacenamiento persistente desde Ayuda; el navegador decide si lo concede.
 
----
+## Compatibilidad y alcance
 
-## Enjoy building with SergioXDev - Code & Notes! 🚀
+Esta es una primera versión funcional, con una implementación propia sobre bibliotecas abiertas. No contiene código ni recursos extraídos de Microsoft Word.
 
----
-[Edit in StackBlitz next generation editor ⚡️](https://stackblitz.com/~/github.com/sergioxdev1/codeynotes)
+El lienzo de edición es continuo; el navegador calcula las páginas finales al imprimir. No se implementa todavía paginación WYSIWYG automática, encabezados/pies editables, notas al pie, comentarios, control de cambios, colaboración, ecuaciones, macros ni fidelidad completa a Word/LibreOffice.
+
+Mammoth importa el contenido semántico del DOCX: no reproduce toda su maquetación ni garantiza conservar fuentes, colores, saltos y encabezados/pies. Revisa los documentos importados y exportados. Las listas de tareas se exportan como viñetas, las citas como párrafos y los bloques de código como texto. La exportación DOCX de imágenes usa sus dimensiones guardadas y no conserva todos los efectos visuales. DOC y ODT no se abren directamente: conviértelos a DOCX con Word o LibreOffice. Markdown se abre como texto.
+
+La búsqueda es literal, sin distinguir mayúsculas, dentro de cada tramo de texto de ProseMirror. Una palabra partida entre marcas de formato puede no coincidir como una sola búsqueda. Usa un tramo más corto en ese caso.
+
+El tamaño máximo de un archivo importado es 25 MB; las imágenes locales admiten hasta 5 MB y se normalizan a PNG con un lado máximo de 1600 px para guardarse sin conexión. La copia completa puede superar el límite de importación si contiene muchas imágenes: exporta también documentos individuales.
+
+El HTML importado se limpia con DOMPurify y una lista de estilos permitidos; las imágenes remotas se eliminan para evitar dependencias de red. Los enlaces aceptan HTTP, HTTPS, mailto y tel. Abrir enlaces externos requiere conexión.
+
+## Publicación
+
+```sh
+npm ci
+npm run build
+```
+
+Publica el directorio `dist/` en tu alojamiento estático. La base relativa (`./`) permite servirlo desde la raíz o desde una subruta, por ejemplo GitHub Pages. Asegura que el host entregue los archivos del service worker y del manifiesto y no los sustituya por HTML. Evita cachear `sw.js` indefinidamente en el servidor.
+
+La aplicación se llama **X Notes** independientemente del nombre del repositorio. Si decides renombrar `codeynotes` en GitHub, puedes usar `x-notes` como nombre de repositorio y actualizar `origin`. No hace falta cambiar el código.
+
+El estado anterior a esta sustitución se conserva en la rama `backup/codeynotes-before-x-notes` y en el historial Git. La nueva aplicación elimina Monaco, Supabase, los archivos `.env` versionados y las migraciones anteriores. Esto no borra recursos de Supabase ni modifica credenciales o despliegues externos existentes.
+
+## Verificación
+
+```sh
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+En un PC con Chrome instalado, las pruebas usan Chrome. En CI se usa Chromium. El workflow de GitHub verifica lint, almacenamiento e importación, compilación y flujos de navegador. Las pruebas de navegador cubren recarga offline, exportación DOCX sin red, tablas e imágenes, importación DOCX, copias, versiones, papelera, bloqueo entre pestañas y móvil.
+
+## Estructura
+
+```text
+src/components/    Interfaz y edición
+src/hooks/         Guardado y ciclo de vida PWA
+src/lib/           Modelos, IndexedDB, importación/exportación y limpieza
+public/            Iconos de instalación locales
+tests/             Pruebas de navegador contra producción
+```
+
+Los módulos de DOCX se cargan bajo demanda en la interfaz y se precargan en la caché offline. La app no utiliza telemetría. Las bibliotecas incluidas mantienen sus licencias propias (React y Tiptap MIT, Mammoth BSD-2-Clause, entre otras).
