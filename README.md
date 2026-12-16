@@ -1,8 +1,12 @@
-# X Notes
+# X Note
 
 [Version en Espanol](#version-en-espanol)
 
-An installable personal word processor that works offline. X Notes features a Spanish-language interface with a ribbon inspired by Word and LibreOffice workflows, built with React, TypeScript, and Tiptap/ProseMirror.
+<p align="center">
+  <img src="docs/images/x-note.png" alt="X Note" width="264">
+</p>
+
+X Note is a word processor you can install and use offline. Its Spanish interface features a ribbon inspired by Word and LibreOffice. It’s built with React, TypeScript, and Tiptap/ProseMirror.
 
 Try the app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
 
@@ -11,8 +15,8 @@ Try the app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
 Recommended: an up-to-date Node.js 22 LTS release (22.14 or later) and npm.
 
 ```sh
-git clone https://github.com/sergioxdev1/xnotes.git
-cd xnotes
+git clone https://github.com/sergioxdev1/x-note.git
+cd x-note
 npm ci
 npm run dev
 ```
@@ -77,9 +81,9 @@ Publish the `dist/` directory to your static host. The relative base (`./`) supp
 
 For DreamHost, upload the **contents** of `dist/`, including the hidden `.htaccess` file, to the subdomain's web directory. The included Apache configuration sets the manifest content type and revalidates the entry point, service worker, and manifest while allowing long-term caching of assets with content hashes. No Node.js server is required on the host.
 
-The repository is [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). The application name is **X Notes**.
+The repository is [sergioxdev1/x-note](https://github.com/sergioxdev1/x-note). The application name is **X Note**.
 
-The previous code editor is preserved in the [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/xnotes/tree/backup/codeynotes-before-x-notes) branch and Git history. The new app removes Monaco, Supabase, tracked `.env` files, and the previous migrations. This does not delete Supabase resources or modify existing credentials or external deployments.
+The previous code editor is preserved in the [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/x-note/tree/backup/codeynotes-before-x-notes) branch and Git history. The new app removes Monaco, Supabase, tracked `.env` files, and the previous migrations. This does not delete Supabase resources or modify existing credentials or external deployments.
 
 ## Verification
 
@@ -105,15 +109,27 @@ tests/             Browser tests against the production build
 
 DOCX modules load on demand in the interface and are precached for offline use. The app does not use telemetry. Included libraries retain their own licenses, including React and Tiptap (MIT) and Mammoth (BSD-2-Clause).
 
+## Pixcomp Open Suite
+
+X Note is part of **Pixcomp Open Suite**, a larger project that aims to make free, open-source apps available to everyone.
+
+<p align="center">
+  <img src="docs/images/pixcomp-open-suite.png" alt="Pixcomp Open Suite" width="360">
+</p>
+
 ---
 
 <a id="version-en-espanol"></a>
 
 ## Versión en español
 
-[English version](#x-notes)
+[English version](#x-note)
 
-Un procesador de textos personal, instalable y disponible sin conexión. Interfaz en español con cinta de herramientas inspirada en los flujos de Word y LibreOffice, construida con React, TypeScript y Tiptap/ProseMirror.
+<p align="center">
+  <img src="docs/images/x-note.png" alt="X Note" width="264">
+</p>
+
+X Note es un procesador de textos que puedes instalar y usar sin conexión. Su interfaz en español incluye una cinta de herramientas inspirada en Word y LibreOffice. Está desarrollado con React, TypeScript y Tiptap/ProseMirror.
 
 Prueba la app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
 
@@ -122,8 +138,8 @@ Prueba la app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
 Recomendado: Node.js 22 LTS actualizado (22.14 o superior) y npm.
 
 ```sh
-git clone https://github.com/sergioxdev1/xnotes.git
-cd xnotes
+git clone https://github.com/sergioxdev1/x-note.git
+cd x-note
 npm ci
 npm run dev
 ```
@@ -188,9 +204,9 @@ Publica el directorio `dist/` en tu alojamiento estático. La base relativa (`./
 
 En DreamHost, sube el **contenido** de `dist/`, incluido el archivo oculto `.htaccess`, al directorio web del subdominio. La configuración de Apache incluida define el tipo de contenido del manifiesto y revalida la página de entrada, el service worker y el manifiesto, mientras permite conservar en caché los archivos con nombres basados en su contenido. El alojamiento no necesita ejecutar un servidor Node.js.
 
-El repositorio es [sergioxdev1/xnotes](https://github.com/sergioxdev1/xnotes). La aplicación se llama **X Notes**.
+El repositorio es [sergioxdev1/x-note](https://github.com/sergioxdev1/x-note). La aplicación se llama **X Note**.
 
-El editor de código anterior se conserva en la rama [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/xnotes/tree/backup/codeynotes-before-x-notes) y en el historial Git. La nueva aplicación elimina Monaco, Supabase, los archivos `.env` versionados y las migraciones anteriores. Esto no borra recursos de Supabase ni modifica credenciales o despliegues externos existentes.
+El editor de código anterior se conserva en la rama [`backup/codeynotes-before-x-notes`](https://github.com/sergioxdev1/x-note/tree/backup/codeynotes-before-x-notes) y en el historial Git. La nueva aplicación elimina Monaco, Supabase, los archivos `.env` versionados y las migraciones anteriores. Esto no borra recursos de Supabase ni modifica credenciales o despliegues externos existentes.
 
 ### Verificación
 
@@ -215,3 +231,11 @@ tests/             Pruebas de navegador contra producción
 ```
 
 Los módulos de DOCX se cargan bajo demanda en la interfaz y se precargan en la caché offline. La app no utiliza telemetría. Las bibliotecas incluidas mantienen sus licencias propias (React y Tiptap MIT, Mammoth BSD-2-Clause, entre otras).
+
+### Pixcomp Open Suite
+
+X Note forma parte de **Pixcomp Open Suite**, un proyecto más amplio que busca ofrecer aplicaciones gratuitas y de código abierto a todas las personas.
+
+<p align="center">
+  <img src="docs/images/pixcomp-open-suite.png" alt="Pixcomp Open Suite" width="360">
+</p>
