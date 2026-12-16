@@ -183,7 +183,7 @@ export default function App() {
   if (docs.loading || lockState === 'waiting')
     return (
       <div className="app-loading">
-        <img className="brand-mark" src="./favicon.svg" alt="" />
+        <img className="brand-mark" src="./x-note.svg" alt="" />
         <h1>X Note</h1>
         <p>
           <LoaderCircle className="spin" size={16} />

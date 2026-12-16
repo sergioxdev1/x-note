@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'],
+      includeAssets: ['x-note.svg', 'pixcomp.svg', 'x-note-apple.png'],
       manifest: {
         id: './',
         name: 'X Note',
@@ -22,9 +22,9 @@ export default defineConfig({
         scope: './',
         categories: ['productivity', 'utilities'],
         icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'x-note-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'x-note-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'x-note-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
