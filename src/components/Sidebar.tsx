@@ -56,11 +56,9 @@ export default function Sidebar(p: Props) {
       ) : null}
       <aside className={`sidebar ${p.open ? 'sidebar-open' : ''}`} aria-label="Documentos">
         <div className="brand">
-          <span className="brand-mark">
-            X<span />
-          </span>
+          <img className="brand-mark" src="./favicon.svg" alt="" />
           <span>
-            X Notes<span className="brand-caption">TU ESPACIO PARA ESCRIBIR</span>
+            X Note<span className="brand-caption">TU ESPACIO PARA ESCRIBIR</span>
           </span>
           <button className="icon-button mobile-only" aria-label="Cerrar documentos" onClick={p.onClose}>
             <X size={19} />
@@ -209,7 +207,7 @@ export default function Sidebar(p: Props) {
             <ArrowDownToLine size={16} />
             Instalar app
           </button>
-          <button className="icon-button" aria-label="Ayuda de X Notes" onClick={p.onHelp}>
+          <button className="icon-button" aria-label="Ayuda de X Note" onClick={p.onHelp}>
             <BookOpen size={17} />
           </button>
           <span className="avatar" title="Espacio local">

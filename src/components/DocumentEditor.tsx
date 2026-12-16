@@ -149,7 +149,7 @@ export default function DocumentEditor(p: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onSave, onImport, onNew, focusMode, onFocus])
   useEffect(() => {
-    document.title = `${noteTitle(p.note.title)} — X Notes`
+    document.title = `${noteTitle(p.note.title)} — X Note`
     const page = p.note.page
     const margin = page.margin === 'narrow' ? '12.7mm' : page.margin === 'wide' ? '31.75mm' : '25.4mm'
     const style = document.createElement('style')
@@ -338,7 +338,7 @@ export default function DocumentEditor(p: Props) {
               </button>
               <button onClick={() => void doExport('html')}>Página web (.html)</button>
               <button onClick={() => void doExport('txt')}>Texto sin formato (.txt)</button>
-              <button onClick={() => void doExport('xnotes')}>Copia de X Notes (.xnotes)</button>
+              <button onClick={() => void doExport('xnotes')}>Copia de X Note (.xnotes)</button>
             </div>
           </details>
           <details className="dropdown more-menu" ref={editMenu}>
@@ -507,13 +507,13 @@ export default function DocumentEditor(p: Props) {
             <div className="paper">
               <EditorContent editor={editor} />
               <span className="paper-watermark" aria-hidden="true">
-                X NOTES
+                X NOTE
               </span>
             </div>
           </div>
           <div className="canvas-bottom">
             <span>Un poco de espacio. Un mundo de posibilidades.</span>
-            <span>X Notes</span>
+            <span>X Note</span>
           </div>
         </div>
         {outline ? (

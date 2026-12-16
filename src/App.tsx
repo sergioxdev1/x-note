@@ -169,7 +169,7 @@ export default function App() {
   async function install() {
     if (pwa.canInstall) {
       try {
-        if (await pwa.install()) notify('X Notes se ha instalado en tu dispositivo.')
+        if (await pwa.install()) notify('X Note se ha instalado en tu dispositivo.')
       } catch {
         setModal('install')
       }
@@ -183,10 +183,8 @@ export default function App() {
   if (docs.loading || lockState === 'waiting')
     return (
       <div className="app-loading">
-        <span className="brand-mark">
-          X<span />
-        </span>
-        <h1>X Notes</h1>
+        <img className="brand-mark" src="./favicon.svg" alt="" />
+        <h1>X Note</h1>
         <p>
           <LoaderCircle className="spin" size={16} />
           Preparando tu espacio…
@@ -197,7 +195,7 @@ export default function App() {
     return (
       <main className="fatal">
         <LockKeyhole size={32} />
-        <h1>X Notes ya está abierto</h1>
+        <h1>X Note ya está abierto</h1>
         <p>
           Continúa en la otra pestaña o ciérrala y vuelve a abrir esta. Así evitamos que dos ventanas
           sobrescriban tus cambios.
@@ -247,7 +245,7 @@ export default function App() {
         {pwa.needRefresh ? (
           <div className="update-banner">
             <RotateCcw size={16} />
-            <span>Hay una nueva versión de X Notes.</span>
+            <span>Hay una nueva versión de X Note.</span>
             <button onClick={() => void refresh()} disabled={!!docs.error || docs.pending > 0}>
               Guardar y actualizar
             </button>
@@ -500,18 +498,18 @@ export default function App() {
         </Modal>
       ) : null}
       {modal === 'install' ? (
-        <Modal title="Lleva X Notes contigo" onClose={() => setModal(null)}>
+        <Modal title="Lleva X Note contigo" onClose={() => setModal(null)}>
           <div className="modal-feature-icon">
             <ArrowDownToLine size={26} />
           </div>
           <p className="modal-description">
-            Instala X Notes para abrirlo desde tu escritorio o pantalla de inicio.
+            Instala X Note para abrirlo desde tu escritorio o pantalla de inicio.
           </p>
           <ul className="help-list">
             <li>
               <strong>Chrome o Edge</strong>
               <span>
-                Abre el menú del navegador y busca “Instalar X Notes” o el icono de instalación en la barra de
+                Abre el menú del navegador y busca “Instalar X Note” o el icono de instalación en la barra de
                 direcciones.
               </span>
             </li>
@@ -541,7 +539,7 @@ export default function App() {
       {modal === 'help' ? (
         <Modal title="Hecho para tus palabras" onClose={() => setModal(null)}>
           <p className="modal-description">
-            X Notes es tu procesador de textos personal, sin cuentas y disponible sin conexión.
+            X Note es tu procesador de textos personal, sin cuentas y disponible sin conexión.
           </p>
           <ul className="help-list">
             <li>
@@ -606,7 +604,7 @@ export default function App() {
             <CircleHelp size={16} />
             Solicitar almacenamiento persistente
           </button>
-          <p className="version-label">X Notes 1.0 · Tu espacio para escribir</p>
+          <p className="version-label">X Note 1.0 · Tu espacio para escribir</p>
         </Modal>
       ) : null}
     </div>

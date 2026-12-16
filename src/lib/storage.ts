@@ -24,7 +24,7 @@ export async function loadNotes() {
   const database = await db()
   const tx = database.transaction(['documents', 'settings'], 'readwrite')
   if (!(await tx.objectStore('settings').get('initialized'))) {
-    await tx.objectStore('documents').put(createNote('Bienvenido a X Notes', welcome))
+    await tx.objectStore('documents').put(createNote('Bienvenido a X Note', welcome))
     await tx.objectStore('settings').put('true', 'initialized')
   }
   const notes = await tx.objectStore('documents').getAll()
