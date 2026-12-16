@@ -29,10 +29,10 @@ export function backupBlob(notes: Note[]) {
   )
 }
 export function exportBackup(notes: Note[]) {
-  download(backupBlob(notes), `X Notes - copia ${new Date().toISOString().slice(0, 10)}.xnotes`)
+  download(backupBlob(notes), `X Note - copia ${new Date().toISOString().slice(0, 10)}.xnotes`)
 }
 export function exportHTML(note: Note) {
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${escapeHTML(noteTitle(note.title))}</title><style>body{max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 Georgia,serif;color:#20252b}img{max-width:100%}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px}blockquote{border-left:3px solid #245c49;padding-left:20px}hr{border:0;border-top:1px solid #ccc}</style></head><body>${sanitizeHTML(note.content)}</body></html>`
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${escapeHTML(noteTitle(note.title))}</title><style>body{max-width:760px;margin:48px auto;padding:24px;font:16px/1.6 Georgia,serif;color:#20252b}img{max-width:100%}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px}blockquote{border-left:3px solid #4142d8;padding-left:20px}hr{border:0;border-top:1px solid #ccc}</style></head><body>${sanitizeHTML(note.content)}</body></html>`
   download(new Blob([html], { type: 'text/html;charset=utf-8' }), `${filename(note.title)}.html`)
 }
 export function exportText(note: Note) {
@@ -228,7 +228,7 @@ export async function exportDOCX(note: Note, json: JSONContent) {
     })
   const margin = note.page.margin === 'narrow' ? 720 : note.page.margin === 'wide' ? 1800 : 1440
   const document = new d.Document({
-    creator: 'X Notes',
+    creator: 'X Note',
     title: noteTitle(note.title),
     description: textFromHTML(note.content).slice(0, 200),
     styles: { default: { document: { run: { font: 'Calibri', size: 24 } } } },

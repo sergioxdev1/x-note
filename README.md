@@ -8,7 +8,7 @@
 
 X Note is a word processor you can install and use offline. Its Spanish interface features a ribbon inspired by Word and LibreOffice. It’s built with React, TypeScript, and Tiptap/ProseMirror.
 
-Try the app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
+Try the app: [x-note.pixcomp.com](https://x-note.pixcomp.com/).
 
 ## Getting started
 
@@ -131,7 +131,7 @@ X Note is part of **Pixcomp Open Suite**, a larger project that aims to make fre
 
 X Note es un procesador de textos que puedes instalar y usar sin conexión. Su interfaz en español incluye una cinta de herramientas inspirada en Word y LibreOffice. Está desarrollado con React, TypeScript y Tiptap/ProseMirror.
 
-Prueba la app: [xnotes.pixcomp.com](https://xnotes.pixcomp.com/).
+Prueba la app: [x-note.pixcomp.com](https://x-note.pixcomp.com/).
 
 ### Empezar
 

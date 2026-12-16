@@ -9,12 +9,12 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return { failed: true }
   }
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('X Notes', error, info)
+    console.error('X Note', error, info)
   }
   render() {
     return this.state.failed ? (
       <main className="fatal">
-        <h1>No se pudo abrir X Notes</h1>
+        <h1>No se pudo abrir X Note</h1>
         <p>Tus documentos guardados permanecen en este navegador. Recarga para intentarlo de nuevo.</p>
         <button onClick={() => location.reload()}>Volver a abrir</button>
       </main>
