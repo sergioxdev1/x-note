@@ -109,6 +109,12 @@ tests/             Browser tests against the production build
 
 DOCX modules load on demand in the interface and are precached for offline use. The app does not use telemetry. Included libraries retain their own licenses, including React and Tiptap (MIT) and Mammoth (BSD-2-Clause).
 
+## License and paid services
+
+X Note's original source code is licensed under the [Mozilla Public License 2.0 (MPL-2.0)](LICENSE). The [official web app](https://x-note.pixcomp.com/) is free to use, including for businesses. If you distribute a modified version, the MPL requires you to make the source of the covered files available under the MPL. It does not require you to open unrelated files merely because they ship alongside X Note. See [licensing and distribution notes](NOTICE.md).
+
+Pixcomp can provide **customization, implementation and rollout, training, and technical support** for a fee. These services are optional and separate from the software license. [Contact Pixcomp](https://pixcomp.com/contacto/) to discuss a project, or see [how to contribute](CONTRIBUTING.md).
+
 ## Pixcomp Open Suite
 
 X Note is part of **Pixcomp Open Suite**, a larger project that aims to make free, open-source apps available to everyone.
@@ -231,6 +237,12 @@ tests/             Pruebas de navegador contra producción
 ```
 
 Los módulos de DOCX se cargan bajo demanda en la interfaz y se precargan en la caché offline. La app no utiliza telemetría. Las bibliotecas incluidas mantienen sus licencias propias (React y Tiptap MIT, Mammoth BSD-2-Clause, entre otras).
+
+### Licencia y servicios de pago
+
+El código fuente original de X Note se publica bajo la [Mozilla Public License 2.0 (MPL-2.0)](LICENSE). La [app web oficial](https://x-note.pixcomp.com/) se puede usar sin costo, también en empresas. Si distribuyes una versión modificada, la MPL exige poner a disposición el código fuente de los archivos que cubre bajo esa misma licencia. No te obliga a abrir archivos independientes solo por distribuirlos junto con X Note. Consulta las [notas de licencia y distribución](NOTICE.md).
+
+Pixcomp puede cobrar por **adaptación a medida, implementación y puesta en marcha, capacitación y soporte técnico**. Estos servicios son opcionales y se contratan aparte: no necesitas pagarlos para usar X Note. [Contacta a Pixcomp](https://pixcomp.com/contacto/) para platicar sobre tu proyecto o consulta la [guía para colaborar](CONTRIBUTING.md).
 
 ### Pixcomp Open Suite
 
