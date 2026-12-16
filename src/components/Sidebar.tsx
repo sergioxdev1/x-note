@@ -56,7 +56,7 @@ export default function Sidebar(p: Props) {
       ) : null}
       <aside className={`sidebar ${p.open ? 'sidebar-open' : ''}`} aria-label="Documentos">
         <div className="brand">
-          <img className="brand-mark" src="./favicon.svg" alt="" />
+          <img className="brand-mark" src="./x-note.svg" alt="" />
           <span>
             X Note<span className="brand-caption">TU ESPACIO PARA ESCRIBIR</span>
           </span>
@@ -214,6 +214,9 @@ export default function Sidebar(p: Props) {
             SX
           </span>
         </div>
+        <footer className="pixcomp-credit">
+          Powered by <img src="./pixcomp.svg" alt="Pixcomp" width="80" height="19" />
+        </footer>
       </aside>
     </>
   )

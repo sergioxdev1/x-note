@@ -57,7 +57,7 @@ test('inserts table and local image, imports DOCX, and restores a backup', async
   await page.keyboard.type('Dato de tabla')
   await page.keyboard.press('Control+End')
   await page.keyboard.press('ArrowDown')
-  await page.locator('input[type=file][accept^="image/"]').setInputFiles('public/icon-192.png')
+  await page.locator('input[type=file][accept^="image/"]').setInputFiles('public/x-note-192.png')
   await expect(editor.locator('img')).toBeVisible()
   const imageSrc = await editor.locator('img').getAttribute('src')
   expect(imageSrc).toMatch(/^data:image\/png;base64,/)

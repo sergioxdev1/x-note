@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -96 896 896" width="896" height="896">
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="60" y1="36" x2="286" y2="311">
+      <stop stop-color="#00ceff"/>
+      <stop offset=".37" stop-color="#0076fc"/>
+      <stop offset=".74" stop-color="#0031df"/>
+      <stop offset="1" stop-color="#00098f"/>
+    </linearGradient>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="254" y1="321" x2="389" y2="425">
+      <stop stop-color="#15efff"/>
+      <stop offset=".09" stop-color="#028fff"/>
+      <stop offset=".35" stop-color="#2343f5"/>
+      <stop offset=".72" stop-color="#4306e5"/>
+      <stop offset="1" stop-color="#6300ca"/>
+    </linearGradient>
+    <linearGradient id="depth" gradientUnits="userSpaceOnUse" x1="328" y1="158" x2="325" y2="658">
+      <stop stop-color="#4e00dd" stop-opacity="0"/>
+      <stop offset=".76" stop-color="#3400c0" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#17008b" stop-opacity=".83"/>
+    </linearGradient>
+    <radialGradient id="paper" gradientUnits="userSpaceOnUse" cx="486" cy="294" r="490">
+      <stop stop-color="#fff"/>
+      <stop offset=".41" stop-color="#fbfcff"/>
+      <stop offset=".73" stop-color="#d4e1fa"/>
+      <stop offset=".92" stop-color="#a1bafa"/>
+      <stop offset="1" stop-color="#829eff"/>
+    </radialGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2=".89" y2=".75">
+      <stop stop-color="#ec64ff"/>
+      <stop offset=".45" stop-color="#a03aff"/>
+      <stop offset="1" stop-color="#6600db"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#085aff"/>
+      <stop offset=".49" stop-color="#1234ce"/>
+      <stop offset="1" stop-color="#3911ae"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2=".65" y2=".35">
+      <stop stop-color="#1948ff"/>
+      <stop offset=".15" stop-color="#b449ff"/>
+      <stop offset=".58" stop-color="#8a00ff"/>
+      <stop offset="1" stop-color="#e25aff"/>
+    </linearGradient>
+    <radialGradient id="crease" gradientUnits="userSpaceOnUse" cx="783" cy="182" r="140">
+      <stop stop-color="#3451cf" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#6687ed" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#789cff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="slash" d="M52 594 447 73Q467 48 501 48H677Q685 48 692 54L252 637Q236 658 211 658H86C52 658 35 622 52 594Z"/>
+    <path id="silhouette" d="M40 127C15 93 41 48 84 48H267Q301 48 321 77L381 164 447 73Q467 48 501 48H673Q697 48 717 67L837 188Q862 213 862 254V535C862 604 804 658 734 658H408Q376 658 353 632L303 568 252 637Q236 658 211 658H86C52 658 35 622 52 594L222 372Z"/>
+  </defs>
+  <use href="#silhouette" fill="url(#paper)" stroke="#fff" stroke-width="10"/>
+  <use href="#silhouette" fill="url(#crease)"/>
+  <path d="M40 127C15 93 41 48 84 48H267Q301 48 321 77L381 164 222 372Z" fill="url(#blue)" stroke="white" stroke-width="10"/>
+  <path d="M310 573 424 426Q437 410 450 426L638 654H409Q377 654 355 627Z" fill="url(#leg)" stroke="#fff" stroke-width="3"/>
+  <use href="#slash" fill="url(#ribbon)"/>
+  <use href="#slash" fill="url(#depth)"/>
+  <path d="M687 52Q700 53 718 69L837 188Q858 210 858 259 853 221 809 221H737Q688 221 688 174V74Z" fill="#090991"/>
+  <path d="M684 52Q703 52 720 70L835 186Q855 207 858 245 853 211 810 211H744Q698 211 698 167V77Q698 57 684 52Z" fill="url(#fold)" stroke="#92beff" stroke-width="3"/>
+  <g fill="url(#ink)" stroke="white" stroke-width="3">
+    <rect x="545" y="283" width="259" height="42" rx="21"/>
+    <rect x="499" y="362" width="292" height="42" rx="21"/>
+    <rect x="529" y="438" width="244" height="42" rx="21"/>
+  </g>
+  <use href="#silhouette" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+</svg>
