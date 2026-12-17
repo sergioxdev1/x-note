@@ -55,10 +55,11 @@ export default function Sidebar(p: Props) {
         <button className="sidebar-backdrop" aria-label="Cerrar panel de documentos" onClick={p.onClose} />
       ) : null}
       <aside className={`sidebar ${p.open ? 'sidebar-open' : ''}`} aria-label="Documentos">
-        <div className="brand">
-          <img className="brand-mark" src="./x-note.svg" alt="" />
-          <span>
-            X Note<span className="brand-caption">TU ESPACIO PARA ESCRIBIR</span>
+        <div className="brand suite-brand">
+          <img className="brand-mark suite-brand__icon" src="./x-note.svg" alt="" width="50" height="50" />
+          <span className="suite-brand__copy">
+            <span className="suite-brand__name">X Note</span>
+            <span className="brand-caption suite-brand__caption">TU ESPACIO PARA ESCRIBIR</span>
           </span>
           <button className="icon-button mobile-only" aria-label="Cerrar documentos" onClick={p.onClose}>
             <X size={19} />
@@ -214,8 +215,9 @@ export default function Sidebar(p: Props) {
             SX
           </span>
         </div>
-        <footer className="pixcomp-credit">
-          Powered by <img src="./pixcomp.svg" alt="Pixcomp" width="80" height="19" />
+        <footer className="pixcomp-credit suite-credit">
+          <span>Powered by</span>
+          <img src="./pixcomp.svg" alt="Pixcomp" width="80" height="19" />
         </footer>
       </aside>
     </>
